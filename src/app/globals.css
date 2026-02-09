@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-space-black: #0a0a0a;
+  --color-neon-blue: #00f3ff;
+  --color-alert-red: #ff003c;
+  --color-data-green: #00ff9d;
+  --color-glass-panel: rgba(10, 10, 10, 0.7);
+
+  --font-rajdhani: var(--font-rajdhani);
+  --font-inter: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Utilities */
+@utility glass-panel {
+  background-color: var(--color-glass-panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility neon-text {
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+}
+
+@utility alert-text {
+  text-shadow: 0 0 10px rgba(255, 0, 60, 0.7);
+}
+
+@utility hud-border {
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  position: relative;
+}
+
+/* Global Styles */
+body {
+  background-color: var(--color-space-black);
+  color: white;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(10, 10, 10, 1) 100%);
+}
+
+.hud-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid var(--color-neon-blue);
+  border-left: 2px solid var(--color-neon-blue);
+}
+
+.hud-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-bottom: 2px solid var(--color-neon-blue);
+  border-right: 2px solid var(--color-neon-blue);
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-space-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-blue);
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  min-width: 200%;
+  /* Ensure content is wide enough to scroll */
 }

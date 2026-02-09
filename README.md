@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EcoMind: Planetary Intelligence System (Gemini 3 Hackathon)
 
-## Getting Started
+EcoMind is a futuristic "Planetary Operating System" designed to monitor Earth's vital signs and simulate future climate scenarios using Generative AI.
 
-First, run the development server:
+## 🚀 Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. 🌍 Interactive 3D Globe
+*   **Real-Time Data:** Visualizes live environmental events (wildfires, storms, ice melt) from the **NASA EONET API**.
+*   **Tactical Intel:** Click any event to receive an instant, AI-generated situation report (Severity, Impact, Tactics).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. 🔮 Predictive Simulation Mode
+*   **What It Is:** A "Future Scenario" generator powered by **Gemini**.
+*   **Visuals:** Run simulations like "Sea Level Rise +2M" to see potential flood zones (Blue Rings) on major coastal cities.
+*   **Data Source:** **AI-Generated / Scientific Fiction**. While based on real climate models, the specific "2050 Scenarios" are hallucinatory projections created by Gemini for demonstration purposes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. 📰 NASA Live Feed
+*   **What It Is:** A real-time stream of space imagery and news.
+*   **Data Source:** **LIVE API**. Connects directly to **NASA's Astronomy Picture of the Day (APOD)**.
+*   **Status:** Verifiable real-world data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
+*   **Frontend:** Next.js 14, Tailwind CSS, React Globe GL
+*   **Backend:** Python FastAPI
+*   **AI Core:** Google Gemini 3 (Flash Model)
+*   **Data:** NASA EONET, NASA APOD
 
-## Learn More
+## ⚡ Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+1.  **Backend:**
+    ```bash
+    cd backend
+    source venv/bin/activate
+    uvicorn main:app --reload
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2.  **Frontend:**
+    ```bash
+    cd eco-mind
+    npm run dev
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3.  **Command Interface:**
+    *   Try commands like `STATUS REPORT`, `LATEST NEWS`, or `SIMULATE SEA LEVEL RISE +2M`.
